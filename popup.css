@@ -1,0 +1,212 @@
+﻿:root {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  width: 700px;
+  font-family: Arial, sans-serif;
+  background: #f7f7f5;
+  color: #1b1b1b;
+}
+
+main {
+  padding: 12px;
+}
+
+h1 {
+  font-size: 16px;
+  margin: 0 0 8px;
+}
+
+p {
+  font-size: 12px;
+  margin: 0 0 10px;
+}
+
+.api-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+input,
+select {
+  min-width: 0;
+  border: 1px solid #cfcfcf;
+  border-radius: 6px;
+  padding: 8px;
+  font-size: 12px;
+  background: #fff;
+  color: #1b1b1b;
+}
+
+input[type="password"] {
+  flex: 1;
+}
+
+.top-actions {
+  margin-top: 4px;
+  display: flex;
+  gap: 8px;
+}
+
+.mode-grid {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+.mode-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.mode-row label {
+  white-space: nowrap;
+}
+
+.mode-row select,
+.mode-row input {
+  width: 100%;
+}
+
+button {
+  border: 0;
+  background: #cf3f13;
+  color: #fff;
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+button:hover {
+  filter: brightness(0.95);
+}
+
+#aiAnalyzeBtn,
+#optimizeTitleBtn {
+  background: #7a2cbf;
+}
+
+#testApiBtn {
+  background: #4d6a9a;
+}
+
+#summary {
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.45;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 8px;
+}
+
+.tabs {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  background: #6f6f6f;
+}
+
+.tab-btn.active {
+  background: #cf3f13;
+}
+
+.tab-panel {
+  margin-top: 8px;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+#filterSummary,
+#commentsSummary,
+#diagnosticsSummary,
+#historySummary,
+#aiSummary {
+  margin-bottom: 8px;
+  font-size: 12px;
+  line-height: 1.4;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 8px;
+}
+
+#output,
+#commentsOutput,
+#diagnosticsOutput,
+#historyOutput,
+#aiOutput,
+#optimizerOutput {
+  margin: 0;
+  font-size: 11px;
+  max-height: 220px;
+  overflow: auto;
+  white-space: pre-wrap;
+  background: #121212;
+  color: #d8f5d8;
+  border-radius: 6px;
+  padding: 8px;
+}
+
+.optimizer-row {
+  margin-top: 8px;
+  margin-bottom: 8px;
+  display: grid;
+  grid-template-columns: 90px 170px 1fr;
+  gap: 8px;
+}
+
+.actions {
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#copyBtn {
+  background: #1e5fa8;
+}
+
+#csvBtn {
+  background: #1a7f37;
+}
+
+#commentsCsvBtn {
+  background: #3c6e71;
+}
+
+#aiCsvBtn {
+  background: #9a6700;
+}
+
+#fullJsonBtn {
+  background: #6b4d9a;
+}
+
+@media (max-width: 760px) {
+  body {
+    width: 96vw;
+  }
+
+  .mode-grid,
+  .filters,
+  .optimizer-row {
+    grid-template-columns: 1fr;
+  }
+}

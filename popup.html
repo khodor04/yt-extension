@@ -1,0 +1,125 @@
+﻿<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>YT Viral Analyzer</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main>
+      <h1>YT Viral Analyzer</h1>
+      <p id="status">Open a YouTube channel page, then click Analyze.</p>
+
+      <div class="api-row">
+        <input id="apiKeyInput" type="password" placeholder="YouTube Data API key (optional)" />
+        <button id="saveApiBtn">Save YT Key</button>
+        <button id="testApiBtn">Test YT Key</button>
+      </div>
+
+      <div class="api-row">
+        <input id="openaiKeyInput" type="password" placeholder="OpenAI API key (optional)" />
+        <button id="saveOpenAiBtn">Save OpenAI Key</button>
+      </div>
+
+      <div class="top-actions">
+        <button id="analyzeBtn">Analyze Current Page</button>
+        <button id="aiAnalyzeBtn" hidden>Generate AI Ideas</button>
+      </div>
+
+      <div class="mode-grid">
+        <div class="mode-row">
+          <label for="benchmarkModeSelect">Benchmark:</label>
+          <select id="benchmarkModeSelect">
+            <option value="avg2" selected>Average x 2</option>
+            <option value="p75">75th Percentile</option>
+            <option value="p90">90th Percentile</option>
+            <option value="recency_weighted">Recency Weighted x 2</option>
+          </select>
+        </div>
+        <div class="mode-row">
+          <label for="recencyDaysInput">Recency Days:</label>
+          <input id="recencyDaysInput" type="number" min="7" max="730" value="90" />
+        </div>
+        <div class="mode-row">
+          <label for="aiModeSelect">AI Mode:</label>
+          <select id="aiModeSelect">
+            <option value="evergreen_only" selected>Evergreen Only</option>
+            <option value="mixed">Mixed</option>
+          </select>
+        </div>
+      </div>
+
+      <section id="summary" hidden></section>
+
+      <div id="tabs" class="tabs" hidden>
+        <button class="tab-btn active" data-tab="videosPanel">Videos</button>
+        <button class="tab-btn" data-tab="commentsPanel">Comments Insights</button>
+        <button class="tab-btn" data-tab="diagnosticsPanel">Diagnostics</button>
+        <button class="tab-btn" data-tab="historyPanel">History</button>
+        <button class="tab-btn" data-tab="aiPanel">AI Ideas</button>
+      </div>
+
+      <section id="videosPanel" class="tab-panel" hidden>
+        <div class="filters">
+          <input id="filterSearch" type="text" placeholder="Search title..." />
+          <select id="filterViralStatus">
+            <option value="all" selected>All Status</option>
+            <option value="Viral">Viral</option>
+            <option value="Not Viral">Not Viral</option>
+          </select>
+          <select id="filterWhyViral">
+            <option value="all" selected>All Reasons</option>
+            <option value="subs_rule">subs_rule</option>
+            <option value="benchmark_rule">benchmark_rule</option>
+            <option value="velocity_rule">velocity_rule</option>
+          </select>
+          <input id="filterMinViewsPerDay" type="number" min="0" placeholder="Min views/day" />
+          <input id="filterPublishWindowDays" type="number" min="0" placeholder="Published <= days" />
+          <input id="filterTopicKeyword" type="text" placeholder="Topic keyword" />
+        </div>
+        <div id="filterSummary"></div>
+        <pre id="output"></pre>
+      </section>
+
+      <section id="commentsPanel" class="tab-panel" hidden>
+        <div id="commentsSummary"></div>
+        <pre id="commentsOutput"></pre>
+      </section>
+
+      <section id="diagnosticsPanel" class="tab-panel" hidden>
+        <div id="diagnosticsSummary"></div>
+        <pre id="diagnosticsOutput"></pre>
+      </section>
+
+      <section id="historyPanel" class="tab-panel" hidden>
+        <div id="historySummary"></div>
+        <pre id="historyOutput"></pre>
+      </section>
+
+      <section id="aiPanel" class="tab-panel" hidden>
+        <div id="aiSummary"></div>
+        <pre id="aiOutput"></pre>
+        <div class="optimizer-row">
+          <input id="ideaIndexInput" type="number" min="1" value="1" />
+          <select id="titleStyleSelect">
+            <option value="curiosity" selected>Curiosity</option>
+            <option value="authority">Authority</option>
+            <option value="contrarian">Contrarian</option>
+            <option value="listicle">Listicle</option>
+          </select>
+          <button id="optimizeTitleBtn">Optimize Title (10)</button>
+        </div>
+        <pre id="optimizerOutput"></pre>
+      </section>
+
+      <div class="actions">
+        <button id="copyBtn" hidden>Copy JSON</button>
+        <button id="csvBtn" hidden>Export Videos CSV</button>
+        <button id="commentsCsvBtn" hidden>Export Comments CSV</button>
+        <button id="aiCsvBtn" hidden>Export AI Ideas CSV</button>
+        <button id="fullJsonBtn" hidden>Export Full JSON</button>
+      </div>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
